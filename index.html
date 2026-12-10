@@ -1,2 +1,414 @@
-Testing
-<a href="https://github.com/smolelf/SPaCS">Sini project URnD saiya</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohd Arsyad | Full-Stack & Prototyping Software Engineer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263349;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      color: #0f172a;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    .timeline-item {
+      border-left: 2px solid var(--border);
+      padding-left: 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      left: -6px;
+      top: 6px;
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-role {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .timeline-date {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .timeline-org {
+      color: var(--accent);
+      font-size: 0.92rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Open to Full-Stack / Backend / Mobile Engineering Roles</span>
+      <h1>Mohd Arsyad bin Mohd Zaini</h1>
+      <p class="subtitle">
+        Full-Stack &amp; Prototyping Software Engineer (Go • PHP/Laravel • React Native • Java)<br />
+        Based in Damansara Damai, Selangor • B.Comp.Sc. (Hons) Software Engineering (UNITEN)
+      </p>
+      <div class="links">
+        <a href="mailto:mohdarsyad.zaini@yahoo.com" class="btn btn-primary">Email Me</a>
+        <a href="https://www.linkedin.com/in/arsyadzaini/" target="_blank" class="btn">LinkedIn</a>
+        <a href="https://github.com/arsyadzaini" target="_blank" class="btn">GitHub</a>
+        <!-- Upload your PDF resume to the same repo as CV_Mohd_Arsyad.pdf -->
+        <a href="./CV_Mohd_Arsyad.pdf" target="_blank" class="btn">Download Resume (PDF)</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Technical Stack</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Backend &amp; Languages</h3>
+          <p>Go (Golang), PHP (Laravel 8), Java (Spring Boot, Quarkus), SQL, TypeScript/JS, Python, MQL5</p>
+        </div>
+        <div class="skill-box">
+          <h3>Mobile &amp; Frontend</h3>
+          <p>React Native (Expo), HTML5, CSS3, WebSockets, RESTful APIs</p>
+        </div>
+        <div class="skill-box">
+          <h3>Data &amp; Cloud</h3>
+          <p>MySQL, PostgreSQL (Supabase), SQLite, Docker, AWS, MS Azure, Git, Fastlane</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Engineering Projects</h2>
+      <div class="project-grid">
+        <div class="card">
+          <div>
+            <h3>Event Ticketing Platform &amp; Admin Portal</h3>
+            <p>
+              Full-stack event management ecosystem with a mobile attendee app and web admin dashboard. Includes checkout workflows and real-time QR-code ticket validation.
+            </p>
+            <div class="tags">
+              <span class="tag">Go (Golang)</span>
+              <span class="tag">React Native</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/arsyadzaini" target="_blank">GitHub Repo →</a>
+            <!-- Replace # with your Render/Supabase live API or demo link -->
+            <a href="#" target="_blank">Live Demo →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>TripTracker — GPS Telemetry &amp; Fare App</h3>
+            <p>
+              Offline-first iOS/Android telemetry app built to log multi-hour commercial driving routes, calculate fares, and persist GPS data locally without network drops.
+            </p>
+            <div class="tags">
+              <span class="tag">React Native (Expo)</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Location API</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/arsyadzaini" target="_blank">GitHub Repo →</a>
+            <a href="#" target="_blank">Demo Video →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Adaptive Regime Trading Engine</h3>
+            <p>
+              Automated quantitative Expert Advisor for USOIL featuring dynamic market-regime filtering, per-minute indicator caching, and tick pre-filtering optimization.
+            </p>
+            <div class="tags">
+              <span class="tag">MQL5</span>
+              <span class="tag">Algorithmic Systems</span>
+              <span class="tag">MetaTrader 5</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/arsyadzaini" target="_blank">Architecture Notes →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Security Patrol Clocking System (SPaCS)</h3>
+            <p>
+              Web and mobile-responsive patrol tracking application with QR-code checkpoint scanning and automated XLSX/PDF management report generation.
+            </p>
+            <div class="tags">
+              <span class="tag">Laravel 8</span>
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/arsyadzaini" target="_blank">GitHub Repo →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Associate Prototyping Engineer</span>
+          <span class="timeline-date">Jul 2022 – Nov 2023</span>
+        </div>
+        <div class="timeline-org">RHB Bank Berhad (Digital.RHB) • Kuala Lumpur</div>
+        <p class="timeline-desc">
+          Built Java backend artefacts and WebSocket POCs to replace HTTP polling, created an internal Technology Radar prototype, performed SIT/black-box testing on the API Partner Portal, and deployed prototypes on AWS &amp; Azure.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Full-Time E-Hailing Driver &amp; Independent Developer</span>
+          <span class="timeline-date">Jul 2023 – Present</span>
+        </div>
+        <div class="timeline-org">GrabCar / GrabExpress • Klang Valley</div>
+        <p class="timeline-desc">
+          Maintained high passenger service and operational reliability full-time while architecting and shipping full-stack software systems in Go, React Native, MySQL, and Docker off-shift.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <span class="timeline-role">Technology Analyst Intern</span>
+          <span class="timeline-date">May 2021 – Sep 2021</span>
+        </div>
+        <div class="timeline-org">RHB Bank Berhad (Digital.RHB) • Kuala Lumpur</div>
+        <p class="timeline-desc">
+          Developed a Fastlane plugin for automated Google Drive mobile deployment, built a Spring Boot to Quarkus (Java) migration POC, and explored Node.js microservices.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Mohd Arsyad bin Mohd Zaini • Damansara Damai, Selangor • +6011-3013 8749</p>
+    </footer>
+  </div>
+</body>
+</html>
